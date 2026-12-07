@@ -367,6 +367,9 @@
 }
 
 @media (max-width: 480px) {
+
+    .cart-line__name { white-space: nowrap;}
+
     .cart-page {
         padding: 34px 16px 56px;
     }

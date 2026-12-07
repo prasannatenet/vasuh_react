@@ -9,6 +9,10 @@ import heroRing from "../../assets/images/BANNER_01.png";
 import heroPendant from "../../assets/images/BANNER_02.png";
 import heroBracelet from "../../assets/images/BANNER_03.png";
 
+import mobileSlide1 from "../../assets/images/slider_mobile_01.webp"
+import mobileSlide2 from "../../assets/images/slider_mobile_02.webp"
+import mobileSlide3 from "../../assets/images/slider_mobile_03.webp"
+
 const fallbackSlides = [
     { id: "local-1", image: heroRing, title: null, subheading: null, button_text: null, button_link: null },
     { id: "local-2", image: heroPendant, title: null, subheading: null, button_text: null, button_link: null },
@@ -56,11 +60,19 @@ function Hero() {
             >
                 {slides.map((slide) => (
                     <SwiperSlide key={slide.id}>
-                        <img
-                            src={slide.image}
-                            alt={slide.title || "Banner"}
-                            className="hero-slide__image"
-                        />
+                        <picture>
+                            <source
+                               // media="(max-width: 767px)"
+                                //srcSet={slide.mobile_image || slide.image}
+                               // srcSet={mobileSlide2}
+                            />
+
+                            <img
+                                src={slide.image}
+                                alt={slide.title || "Banner"}
+                                className="hero-slide__image"
+                            />
+                        </picture>
                     </SwiperSlide>
                 ))}
             </Swiper>

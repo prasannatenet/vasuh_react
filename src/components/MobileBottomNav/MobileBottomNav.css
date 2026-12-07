@@ -1,0 +1,88 @@
+.mobile-bottom-nav {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    body {
+        padding-bottom: calc(6.4rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .mobile-bottom-nav {
+        position: fixed;
+        z-index: 1000;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        padding: 1rem 0.5rem calc(0.7rem + env(safe-area-inset-bottom, 0px));
+        border-top: 1px solid rgba(103, 75, 53, 0.14);
+        background: #fff;
+        box-shadow: 0 -4px 18px rgba(32, 24, 17, 0.08);
+    }
+
+    .mobile-bottom-nav__item {
+        display: flex;
+        min-height: 4.8rem;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 5px;
+        color: #6f6258;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.2;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    button.mobile-bottom-nav__item {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .mobile-bottom-nav__item.is-active {
+        color: #a95f2f;
+    }
+
+    .mobile-bottom-nav__icon-wrap {
+        position: relative;
+        display: grid;
+        width: 2.5rem;
+        height: 2.5rem;
+        place-items: center;
+    }
+
+    .mobile-bottom-nav__icon-wrap svg {
+        width: 2.3rem;
+        height: 2.3rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.7;
+    }
+
+    .mobile-bottom-nav__item.is-active .mobile-bottom-nav__icon-wrap svg {
+        stroke-width: 2.1;
+    }
+
+    .mobile-bottom-nav__count {
+        position: absolute;
+        top: -0.3rem;
+        right: -0.8rem;
+        display: grid;
+        min-width: 1.6rem;
+        height: 1.6rem;
+        padding: 0 0.3rem;
+        place-items: center;
+        border-radius: 999px;
+        background: #a95f2f;
+        color: #fff;
+        font-size: 0.95rem;
+        font-weight: 700;
+        line-height: 1;
+    }
+}

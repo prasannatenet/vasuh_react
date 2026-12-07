@@ -31,7 +31,7 @@ const Category = () => {
     }
 
     return (
-        <section className="category-section pt-30 pb-50">
+        <section id="categories" className="category-section pt-30 pb-50">
             <div className="container-fluid">
                <SectionTitle title="Shop By Category" className="mb-30" />
                 <div className="category-slider-wrapper">
@@ -57,12 +57,12 @@ const Category = () => {
 
                         breakpoints={{
                             0: {
-                                slidesPerView: 1,
+                                slidesPerView: 2,
                                 spaceBetween: 12,
                             },
 
                             576: {
-                                slidesPerView: 1,
+                                slidesPerView: 2,
                                 spaceBetween: 15,
                             },
 

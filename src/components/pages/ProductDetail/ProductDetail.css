@@ -1467,6 +1467,8 @@ display: flex;
     border-radius: 5px;
 }
 
+.is-single .trustBar {grid-column: auto;}
+
 .trustBar .trustPanel {
 display: flex;
     gap: 10px;

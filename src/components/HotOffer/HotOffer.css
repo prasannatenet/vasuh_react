@@ -34,14 +34,13 @@
 .hot-offer__copy h3 {
     margin: 1rem 0 0;
     color: var(--s-700);
-    font-size: clamp(1.7rem, 2vw, 2.2rem);
+    font-size: clamp(16px, 2vw, 2.2rem);
     font-weight: 500;
 }
 
 .hot-offer__copy p {
     margin: 0.6rem 0 0;
     color: var(--s-500);
-    font-size: 1.4rem;
 }
 
 .hot-offer__cta {
@@ -59,7 +58,6 @@ display: grid;
 
 .hot-offer__timer-label {
     color: var(--s-500);
-    font-size: 1.4rem;
     letter-spacing: 0.04em;
 }
 
@@ -93,7 +91,6 @@ display: grid;
         align-items: flex-start;
         flex-direction: column;
         gap: 2.4rem;
-        margin: 3.5rem auto;
         padding: 2.4rem 2rem;
         background: none;
         background-color: #f1edea;

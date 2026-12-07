@@ -47,7 +47,7 @@ backdrop-filter: blur(5px);
 
 .category-image {
   width: 100%;
-  aspect-ratio: 945 / 1300;
+  aspect-ratio: 1 / 1.2;
   overflow: hidden;
   background: #eee9df;
 }

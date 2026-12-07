@@ -1,11 +1,11 @@
 .site-footer {
     color: #d8dbea;
-    background: var(--p-800);
-    margin-top: 4rem;
+    background: #c4823d;
 }
 
 .site-footer__assurances {
-    background: var(--p-900);
+    background: #e5c993;
+    color: #000;
 }
 
 .site-footer__assurances-inner,
@@ -27,7 +27,7 @@
     justify-content: center;
     gap: 1rem;
     border-right: 1px solid rgba(216, 219, 234, 0.08);
-    color: #d8dbea;
+    color: #000;
     font-size: 12px;
     letter-spacing: 0.12em;
     text-align: center;
@@ -39,7 +39,7 @@
 }
 
 .site-footer__assurance .material-symbols-outlined {
-    color: var(--s-300);
+    color: #000;
     font-size: 2.5rem;
 }
 
@@ -58,8 +58,7 @@
 }
 
 .site-footer__logo img {
-filter: invert(1);
-max-width: 150px;
+    max-width: 150px;
 }
 
 
@@ -81,7 +80,7 @@ max-width: 150px;
 .site-footer__brand p,
 .site-footer__column a,
 .site-footer__bottom p {
-    color: #aeb4ca;
+    color: #ffebc4;
     font-size: 14px;
     font-style: normal;
     line-height: 1.65;
@@ -108,6 +107,7 @@ max-width: 150px;
     height: 0.45rem;
     border-radius: 50%;
     background: var(--s-300);
+    display: none;
 }
 
 .site-footer__column ul {
@@ -129,8 +129,8 @@ max-width: 150px;
 }
 
 .site-footer__bottom {
-    border-top: 1px solid rgba(216, 219, 234, 0.25);
-    background: var(--p-700);
+    background: #a97034;
+    border-top: 1px solid #e5c993;
 }
 
 .site-footer__bottom-inner {
@@ -143,7 +143,6 @@ max-width: 150px;
 
 .site-footer__bottom p {
     margin: 0;
-    font-size: 1rem;
 }
 
 .site-footer__socials {
@@ -152,12 +151,12 @@ max-width: 150px;
     gap: 0.8rem;
 }
 
-.site-footer__socials > span {
-    margin-right: 0.8rem;
-    color: #aeb4ca;
-    font-size: 1rem;
-    letter-spacing: 0.2em;
+.site-footer__socials>span {
+    color: #e5c993;
+    letter-spacing: .2em;
     text-transform: uppercase;
+    margin-right: .8rem;
+    font-size: 1rem;
 }
 
 .site-footer__socials a {

@@ -207,7 +207,7 @@ function Cart() {
                                         )}
                                         <div className="cart-line__details">
                                             {product.slug ? (
-                                                <Link className="cart-line__name" to={`/product/${product.slug}`}>
+                                                <Link className="cart-line__name" to={`/product/${product.slug}`} title={itemName}>
                                                     {itemName}
                                                 </Link>
                                             ) : <h2 className="cart-line__name">{itemName}</h2>}

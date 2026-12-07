@@ -5,6 +5,7 @@
 
 .pb-30 { padding-bottom: 3rem;}
 .pb-50 { padding-bottom: 5rem;}
+.pb-60 { padding-bottom: 6rem;}
 
 .mt-30 { margin-top: 3rem;}
 .mt-100 { margin-top: 10rem;}
@@ -88,9 +89,10 @@ html {
     .pt-100 { padding-top: 6rem;}
     .top-bar, .hero__controls { display: none;}
 
-    .common-button { padding: 12px 6px;}
+    .common-button { padding: 8px 6px; letter-spacing: normal;}
 
-    .home-product-carousel__header { gap: 1rem;}
+    .home-product-carousel__header { gap: 1rem; flex-direction: column;}
+    .home-product-carousel__nav, .best-seller-nav { display: none !important;}
     .home-product-carousel__arrow, .best-seller__arrow--prev, .best-seller__arrow--next { width: 4.2rem; height: 4.2rem;}
 
     .material-symbols-outlined { font-size: clamp(20px, 2.4rem, 2.5rem);}

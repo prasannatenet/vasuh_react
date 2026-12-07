@@ -28,7 +28,7 @@ function Home() {
             <NewArrivals />
             <HotOffer />
 
-            <section className="latest-collection py-60">
+            <section className="latest-collection pb-60">
                 <div className="container">
                     <div className="home-product-carousel__header">
                         <SectionTitle title="Latest Collection" className="mb-30" />
@@ -43,14 +43,13 @@ function Home() {
                     </div>
                     <Swiper
                         modules={[Navigation]}
-                        slidesPerView={1}
+                        slidesPerView={2}
                         spaceBetween={16}
                         navigation={{
                             prevEl: ".latest-collection__arrow--prev",
                             nextEl: ".latest-collection__arrow--next",
                         }}
                         breakpoints={{
-                            576: { slidesPerView: 1, spaceBetween: 16 },
                             768: { slidesPerView: 3, spaceBetween: 18 },
                             1024: { slidesPerView: 4, spaceBetween: 20 },
                         }}
@@ -64,7 +63,7 @@ function Home() {
                 </div>
             </section>
 
-            <section className="latest-collection py-60">
+            <section className="latest-collection pb-60">
                 <div className="container">
                     <div
                         style={{
@@ -76,12 +75,12 @@ function Home() {
                         }}
                     >
                         <SectionTitle title="Best Seller" className="mb-30" />
-                        <div style={{ display: "flex", alignItems: "center", gap: "0.8rem" }} aria-label="Best seller navigation">
+                        <div className="best-seller-nav" style={{ display: "flex", alignItems: "center", gap: "0.8rem" }} aria-label="Best seller navigation">
                             <button
                                 type="button"
                                 className="best-seller__arrow best-seller__arrow--prev"
                                 aria-label="Previous products"
-                                
+
                             >
                                 <span className="material-symbols-outlined" aria-hidden="true">arrow_back</span>
                             </button>
@@ -98,21 +97,20 @@ function Home() {
 
                     <Swiper
                         modules={[Navigation]}
-                        slidesPerView={1}
+                        slidesPerView={2}
                         spaceBetween={16}
                         navigation={{
-                            prevEl: ".best-seller__arrow--prev",
-                            nextEl: ".best-seller__arrow--next",
+                            prevEl: ".latest-collection__arrow--prev",
+                            nextEl: ".latest-collection__arrow--next",
                         }}
                         breakpoints={{
-                            576: { slidesPerView: 2, spaceBetween: 16 },
                             768: { slidesPerView: 3, spaceBetween: 18 },
                             1024: { slidesPerView: 4, spaceBetween: 20 },
                         }}
                     >
-                        {products.map((product) => (
+                        {latestProducts.map((product) => (
                             <SwiperSlide key={product.id}>
-                                <ProductCard product={product} imageMode="swiper" />
+                                <ProductCard product={product} />
                             </SwiperSlide>
                         ))}
                     </Swiper>
@@ -120,7 +118,7 @@ function Home() {
             </section>
 
             <CardSpread />
-            
+
             <InstagramSection products={products} />
 
         </>

@@ -1,6 +1,7 @@
 .product-card {
   width: 100%;
   min-width: 0;
+  cursor: pointer;
 }
 
 /* =========================
@@ -33,13 +34,13 @@
   transform: translateX(100%);
 }
 
-.product-card__image-wrapper:not(.product-card__image-wrapper--swiper):hover .product-card__image--primary,
-.product-card__image-wrapper:not(.product-card__image-wrapper--swiper):focus-within .product-card__image--primary {
+.product-card__image-wrapper--has-secondary:not(.product-card__image-wrapper--swiper):hover .product-card__image--primary,
+.product-card__image-wrapper--has-secondary:not(.product-card__image-wrapper--swiper):focus-within .product-card__image--primary {
   transform: translateX(-100%);
 }
 
-.product-card__image-wrapper:not(.product-card__image-wrapper--swiper):hover .product-card__image--secondary,
-.product-card__image-wrapper:not(.product-card__image-wrapper--swiper):focus-within .product-card__image--secondary {
+.product-card__image-wrapper--has-secondary:not(.product-card__image-wrapper--swiper):hover .product-card__image--secondary,
+.product-card__image-wrapper--has-secondary:not(.product-card__image-wrapper--swiper):focus-within .product-card__image--secondary {
   transform: translateX(0);
 }
 
@@ -195,7 +196,7 @@
 
 .product-card__wishlist:hover {
   transform: scale(1.08);
-  background: var(--p-800, #0f3d32);
+  background: #e50000;
 }
 
 .product-toast {

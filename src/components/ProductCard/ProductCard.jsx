@@ -158,191 +158,192 @@ const ProductCard = ({ product, imageMode = "hover" }) => {
 
     return (
         <>
-        <article className="product-card">
-            <div
-                className={`product-card__image-wrapper${imageMode === "swiper" ? " product-card__image-wrapper--swiper" : ""}`}
-                onClick={() => navigate(`/product/${product.slug}`)}
-                onMouseLeave={imageMode === "swiper" ? resetImageHover : undefined}
-                onKeyDown={(event) => {
-                    if (event.key === "Enter" || event.key === " ") {
-                        event.preventDefault();
-                        navigate(`/product/${product.slug}`);
-                    }
-                }}
-                role="button"
-                tabIndex={0}
-            >
+            <article className="product-card">
+                <div
+                    className={`product-card__image-wrapper${imageMode === "swiper" ? " product-card__image-wrapper--swiper" : ""}${secondaryImage ? " product-card__image-wrapper--has-secondary" : ""}`}
 
-                {product.is_on_sale && product.discount_percentage > 0 && (
-                    <span className="product-card__badge">
-                        {Math.round(product.discount_percentage)}% OFF
-                    </span>
-                )}
-                {imageMode === "swiper" ? (
-                    <>
-                        <div
-                            className="product-card__image-carousel"
-                            onTouchStart={(event) => {
-                                imageTouchStartXRef.current = event.touches[0].clientX;
-                            }}
-                            onTouchEnd={handleImageTouchEnd}
-                        >
+                    onClick={() => navigate(`/product/${product.slug}`)}
+                    onMouseLeave={imageMode === "swiper" ? resetImageHover : undefined}
+                    onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                            event.preventDefault();
+                            navigate(`/product/${product.slug}`);
+                        }
+                    }}
+                    role="button"
+                    tabIndex={0}
+                >
+
+                    {product.is_on_sale && product.discount_percentage > 0 && (
+                        <span className="product-card__badge">
+                            {Math.round(product.discount_percentage)}% OFF
+                        </span>
+                    )}
+                    {imageMode === "swiper" ? (
+                        <>
                             <div
-                                className="product-card__image-track"
-                                style={{ transform: `translateX(-${activeImageIndex * 100}%)` }}
+                                className="product-card__image-carousel"
+                                onTouchStart={(event) => {
+                                    imageTouchStartXRef.current = event.touches[0].clientX;
+                                }}
+                                onTouchEnd={handleImageTouchEnd}
                             >
-                                {productImages.map((image, index) => (
-                                    <img
-                                        key={image}
-                                        src={image}
-                                        alt={index === 0 ? product.name : `${product.name} view ${index + 1}`}
-                                        className="product-card__image"
-                                    />
-                                ))}
-                            </div>
-                        </div>
-
-                        {productImages.length > 1 && (
-                            <>
-                                <span
-                                    className="product-card__image-hover-zone product-card__image-hover-zone--prev"
-                                    aria-hidden="true"
-                                    onMouseEnter={() => startImageHover("prev")}
-                                    onMouseLeave={handleImageZoneLeave}
-                                />
-                                <span
-                                    className="product-card__image-hover-zone product-card__image-hover-zone--next"
-                                    aria-hidden="true"
-                                    onMouseEnter={() => startImageHover("next")}
-                                    onMouseLeave={handleImageZoneLeave}
-                                />
-                                <div className="product-card__image-pagination">
+                                <div
+                                    className="product-card__image-track"
+                                    style={{ transform: `translateX(-${activeImageIndex * 100}%)` }}
+                                >
                                     {productImages.map((image, index) => (
-                                        <button
+                                        <img
                                             key={image}
-                                            type="button"
-                                            className={`product-card__image-dot${index === activeImageIndex ? " is-active" : ""}`}
-                                            aria-label={`Show image ${index + 1} of ${product.name}`}
-                                            aria-current={index === activeImageIndex ? "true" : undefined}
-                                            onClick={(event) => {
-                                                event.stopPropagation();
-                                                activeImageIndexRef.current = index;
-                                                setActiveImageIndex(index);
-                                            }}
+                                            src={image}
+                                            alt={index === 0 ? product.name : `${product.name} view ${index + 1}`}
+                                            className="product-card__image"
                                         />
                                     ))}
                                 </div>
-                            </>
-                        )}
-                    </>
-                ) : (
-                    <>
-                        {primaryImage && (
-                            <img
-                                src={primaryImage}
-                                alt={product.name}
-                                className="product-card__image product-card__image--primary"
-                            />
-                        )}
-                        {secondaryImage && (
-                            <img
-                                src={secondaryImage}
-                                alt={`${product.name} alternate view`}
-                                className="product-card__image product-card__image--secondary"
-                                aria-hidden="true"
-                            />
-                        )}
-                    </>
-                )}
+                            </div>
 
-                {/* WISHLIST */}
-                <button
-                    type="button"
-                    className={`product-card__wishlist ${isWishlisted ? "is-active" : ""}`}
-                    aria-label={`${isWishlisted ? "Remove" : "Add"} ${product.name} ${isWishlisted ? "from" : "to"} wishlist`}
-                    aria-pressed={isWishlisted}
-                    onClick={handleWishlistClick}
-                >
-                    <span className="material-symbols-outlined" aria-hidden="true">
-                        favorite
-                    </span>
-                </button>
-
-            </div>
-
-            <div className="product-card__content">
-
-                <div className="product-card__top">
-                    <h3 title={product.name} className="product-card__name"  onClick={() => navigate(`/product/${product.slug}`)}>
-                        {product.name}
-                    </h3>
-
-                    <span className="product-card__price">
-                        ₹{Number(product.price).toLocaleString("en-IN")}
-                    </span>
-                </div>
-
-                <div className="product-card__rating">
-                    <span className="product-card__stars">
-                        {[1, 2, 3, 4, 5].map((star) => (
-                            <span
-                                key={star}
-                                className={`material-symbols-outlined ${star <= Math.round(product.rating || 0)
-                                    ? "is-filled"
-                                    : "is-empty"
-                                    }`}
-                            >
-                                star
-                            </span>
-                        ))}
-                    </span>
-
-                    <span className="product-card__rating-number">
-                        ({product.rating})
-                    </span>
-                </div>
-
-                <Button
-                    text={isAddingToCart ? "Adding..." : "Add to Cart"}
-                    materialIcon="add_shopping_cart"
-                    fullWidth
-                    className="product-card__cart-button"
-                    onClick={handleAddToCart}
-                    disabled={isAddingToCart || !product.id}
-                />
-
-            </div>
-        </article>
-        {toast && createPortal(
-            <div className={`product-toast is-${toast.type}`} role={toast.type === "error" ? "alert" : "status"} aria-live={toast.type === "error" ? "assertive" : "polite"}>
-                <span className="product-toast__icon material-symbols-outlined" aria-hidden="true">
-                    {toast.icon}
-                </span>
-                <span className="product-toast__copy">
-                    <strong>{toast.title}</strong>
-                    <span>{toast.message}</span>
-                    {toast.requiresLogin && (
-                        <Link
-                            to="/login"
-                            state={{ backgroundLocation: location }}
-                            onClick={() => setToast(null)}
-                        >Sign in</Link>
+                            {productImages.length > 1 && (
+                                <>
+                                    <span
+                                        className="product-card__image-hover-zone product-card__image-hover-zone--prev"
+                                        aria-hidden="true"
+                                        onMouseEnter={() => startImageHover("prev")}
+                                        onMouseLeave={handleImageZoneLeave}
+                                    />
+                                    <span
+                                        className="product-card__image-hover-zone product-card__image-hover-zone--next"
+                                        aria-hidden="true"
+                                        onMouseEnter={() => startImageHover("next")}
+                                        onMouseLeave={handleImageZoneLeave}
+                                    />
+                                    <div className="product-card__image-pagination">
+                                        {productImages.map((image, index) => (
+                                            <button
+                                                key={image}
+                                                type="button"
+                                                className={`product-card__image-dot${index === activeImageIndex ? " is-active" : ""}`}
+                                                aria-label={`Show image ${index + 1} of ${product.name}`}
+                                                aria-current={index === activeImageIndex ? "true" : undefined}
+                                                onClick={(event) => {
+                                                    event.stopPropagation();
+                                                    activeImageIndexRef.current = index;
+                                                    setActiveImageIndex(index);
+                                                }}
+                                            />
+                                        ))}
+                                    </div>
+                                </>
+                            )}
+                        </>
+                    ) : (
+                        <>
+                            {primaryImage && (
+                                <img
+                                    src={primaryImage}
+                                    alt={product.name}
+                                    className="product-card__image product-card__image--primary"
+                                />
+                            )}
+                            {secondaryImage && (
+                                <img
+                                    src={secondaryImage}
+                                    alt={`${product.name} alternate view`}
+                                    className="product-card__image product-card__image--secondary"
+                                    aria-hidden="true"
+                                />
+                            )}
+                        </>
                     )}
-                </span>
-                <button
-                    className="product-toast__close"
-                    type="button"
-                    aria-label="Dismiss notification"
-                    onClick={() => {
-                        window.clearTimeout(toastTimeoutRef.current);
-                        setToast(null);
-                    }}
-                >
-                    <span className="material-symbols-outlined" aria-hidden="true">close</span>
-                </button>
-            </div>,
-            document.body
-        )}
+
+                    {/* WISHLIST */}
+                    <button
+                        type="button"
+                        className={`product-card__wishlist ${isWishlisted ? "is-active" : ""}`}
+                        aria-label={`${isWishlisted ? "Remove" : "Add"} ${product.name} ${isWishlisted ? "from" : "to"} wishlist`}
+                        aria-pressed={isWishlisted}
+                        onClick={handleWishlistClick}
+                    >
+                        <span className="material-symbols-outlined" aria-hidden="true">
+                            favorite
+                        </span>
+                    </button>
+
+                </div>
+
+                <div className="product-card__content">
+
+                    <div className="product-card__top">
+                        <h3 title={product.name} className="product-card__name" onClick={() => navigate(`/product/${product.slug}`)}>
+                            {product.name}
+                        </h3>
+
+                        <span className="product-card__price">
+                            ₹{Number(product.price).toLocaleString("en-IN")}
+                        </span>
+                    </div>
+
+                    <div className="product-card__rating">
+                        <span className="product-card__stars">
+                            {[1, 2, 3, 4, 5].map((star) => (
+                                <span
+                                    key={star}
+                                    className={`material-symbols-outlined ${star <= Math.round(product.rating || 0)
+                                        ? "is-filled"
+                                        : "is-empty"
+                                        }`}
+                                >
+                                    star
+                                </span>
+                            ))}
+                        </span>
+
+                        <span className="product-card__rating-number">
+                            ({product.rating})
+                        </span>
+                    </div>
+
+                    <Button
+                        text={isAddingToCart ? "Adding..." : "Add to Cart"}
+                        materialIcon="add_shopping_cart"
+                        fullWidth
+                        className="product-card__cart-button"
+                        onClick={handleAddToCart}
+                        disabled={isAddingToCart || !product.id}
+                    />
+
+                </div>
+            </article>
+            {toast && createPortal(
+                <div className={`product-toast is-${toast.type}`} role={toast.type === "error" ? "alert" : "status"} aria-live={toast.type === "error" ? "assertive" : "polite"}>
+                    <span className="product-toast__icon material-symbols-outlined" aria-hidden="true">
+                        {toast.icon}
+                    </span>
+                    <span className="product-toast__copy">
+                        <strong>{toast.title}</strong>
+                        <span>{toast.message}</span>
+                        {toast.requiresLogin && (
+                            <Link
+                                to="/login"
+                                state={{ backgroundLocation: location }}
+                                onClick={() => setToast(null)}
+                            >Sign in</Link>
+                        )}
+                    </span>
+                    <button
+                        className="product-toast__close"
+                        type="button"
+                        aria-label="Dismiss notification"
+                        onClick={() => {
+                            window.clearTimeout(toastTimeoutRef.current);
+                            setToast(null);
+                        }}
+                    >
+                        <span className="material-symbols-outlined" aria-hidden="true">close</span>
+                    </button>
+                </div>,
+                document.body
+            )}
         </>
     );
 };

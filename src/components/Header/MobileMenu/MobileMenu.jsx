@@ -45,7 +45,7 @@ function MobileMenu({ isOpen, onClose, categories }) {
                 onClick={onClose}
             ></div>
 
-            <aside className={`mobile-menu ${isOpen ? "is-open" : ""}`}>
+            <aside id="mobile-menu" className={`mobile-menu ${isOpen ? "is-open" : ""}`}>
 
                 <div className="mobile-menu__header">
                     <a href="/" className="mobile-menu__logo">

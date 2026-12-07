@@ -15,9 +15,7 @@ import { useEffect, useRef, useState } from "react";
 
 
 
-function Header() {
-
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+function Header({ isMobileMenuOpen, onMobileMenuOpenChange }) {
     const [isHeaderFixed, setIsHeaderFixed] = useState(false);
     const [headerHeight, setHeaderHeight] = useState(0);
     const headerRef = useRef(null);
@@ -68,7 +66,7 @@ function Header() {
                                 type="button"
                                 className="mobile-menu-toggle"
                                 aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-                                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                                onClick={() => onMobileMenuOpenChange(!isMobileMenuOpen)}
                             >
                                 <span></span>
                                 <span></span>
@@ -96,7 +94,7 @@ function Header() {
                         {/* Mobile Nav */}
                         <MobileMenu
                             isOpen={isMobileMenuOpen}
-                            onClose={() => setIsMobileMenuOpen(false)}
+                            onClose={() => onMobileMenuOpenChange(false)}
                             categories={categories}
                         />
                     </div>

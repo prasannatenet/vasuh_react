@@ -88,6 +88,7 @@
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     overscroll-behavior-x: contain;
+    justify-content: center;
 }
 
 .video-gallery__rail::-webkit-scrollbar {
@@ -389,7 +390,6 @@
     border-radius: 14px;
     background: #fff;
     color: var(--p-900);
-    max-width: fit-content;
 }
 
 .video-gallery__modal-product > img {
@@ -481,9 +481,8 @@
 }
 
 @media (max-width: 640px) {
-    .video-gallery {
-        margin: 3.5rem auto;
-    }
+
+    .video-gallery__visual { aspect-ratio: 1 / 1.4;}
 
     .video-gallery__heading {
         margin-bottom: 2.4rem;
@@ -492,10 +491,6 @@
     .video-gallery__controls .video-gallery__control-button {
         width: 3.4rem;
         height: 3.4rem;
-    }
-
-    .video-gallery__card {
-        flex-basis: 100%;
     }
 
     .video-gallery__modal-backdrop {
